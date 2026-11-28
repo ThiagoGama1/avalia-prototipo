@@ -1,0 +1,73 @@
+{
+  "data_referencia": "2026-11-27",
+  "semanas": ["2026-10-19", "2026-10-26", "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23"],
+  "produtos": [
+    {
+      "id": "serum-aurora",
+      "nome": "Sérum Facial Aurora",
+      "marca": "Aurora Cosméticos",
+      "categoria": "skincare",
+      "creators_ativos": [41, 40, 42, 39, 31, 22],
+      "saidas_semana": 9
+    },
+    {
+      "id": "whey-vertice",
+      "nome": "Whey Vértice",
+      "marca": "Vértice Nutrição",
+      "categoria": "suplementos",
+      "creators_ativos": [55, 57, 54, 56, 55, 53],
+      "saidas_semana": 4
+    },
+    {
+      "id": "kit-brisa",
+      "nome": "Kit Capilar Brisa",
+      "marca": "Brisa Hair",
+      "categoria": "cabelo",
+      "creators_ativos": [28, 27, 29, 28, 27, 26],
+      "saidas_semana": 2
+    },
+    {
+      "id": "tonico-lumen",
+      "nome": "Tônico Facial Lúmen",
+      "marca": "Lúmen Dermo",
+      "categoria": "skincare",
+      "creators_ativos": [33, 34, 35, 34, 33, 33],
+      "saidas_semana": 2
+    },
+    {
+      "id": "hidratante-orvalho",
+      "nome": "Hidratante Orvalho",
+      "marca": "Orvalho Natural",
+      "categoria": "skincare",
+      "creators_ativos": [48, 49, 47, 50, 48, 46],
+      "saidas_semana": 3
+    },
+    {
+      "id": "protetor-mare",
+      "nome": "Protetor Solar Maré",
+      "marca": "Maré Skin",
+      "categoria": "skincare",
+      "creators_ativos": [62, 61, 63, 62, 60, 59],
+      "saidas_semana": 3
+    }
+  ],
+  "textos": [
+    { "id": "saida-01", "produto_id": "serum-aurora", "origem": "resposta_saida", "autor": "cr-4f21", "data": "2026-11-23", "opcao": "compradores_reclamando", "texto": "três seguidoras me cobraram que o pedido não chegou depois de 20 dias" },
+    { "id": "saida-02", "produto_id": "serum-aurora", "origem": "resposta_saida", "autor": "cr-9a07", "data": "2026-11-24", "opcao": "marca_sem_suporte", "texto": "mandei mensagem pra marca 4 vezes e ninguém respondeu" },
+    { "id": "saida-03", "produto_id": "serum-aurora", "origem": "resposta_saida", "autor": "cr-c3e8", "data": "2026-11-25", "opcao": "compradores_reclamando", "texto": "comentaram no meu post perguntando se era golpe" },
+    { "id": "saida-04", "produto_id": "serum-aurora", "origem": "resposta_saida", "autor": "cr-61bd", "data": "2026-11-26", "opcao": "motivo_pessoal", "texto": "tô sem tempo esse mês" },
+
+    { "id": "report-01", "produto_id": "serum-aurora", "origem": "report_marca", "autor": "cr-2d90", "data": "2026-11-21", "texto": "o número de suporte que eles passam é de outra pessoa" },
+    { "id": "report-02", "produto_id": "serum-aurora", "origem": "report_marca", "autor": "cr-4f21", "data": "2026-11-24", "texto": "pedidos da minha audiência sem código de rastreio" },
+    { "id": "report-03", "produto_id": "serum-aurora", "origem": "report_marca", "autor": "cr-7b15", "data": "2026-11-26", "texto": "a marca sumiu do grupo de creators" },
+
+    { "id": "ticket-01", "produto_id": "serum-aurora", "origem": "ticket_comprador", "autor": "comprador", "data": "2026-11-22", "texto": "Comprei dia 2 e até agora não recebi código de rastreio" },
+    { "id": "ticket-02", "produto_id": "serum-aurora", "origem": "ticket_comprador", "autor": "comprador", "data": "2026-11-25", "texto": "Quero cancelar, o pedido nunca saiu" },
+    { "id": "ticket-03", "produto_id": "serum-aurora", "origem": "ticket_comprador", "autor": "comprador", "data": "2026-11-26", "texto": "O sérum é ótimo, mas a entrega está demorando demais" },
+
+    { "id": "saida-05", "produto_id": "whey-vertice", "origem": "resposta_saida", "autor": "cr-0e44", "data": "2026-11-24", "opcao": "motivo_pessoal", "texto": "vou focar em outro nicho por umas semanas" },
+    { "id": "ticket-04", "produto_id": "whey-vertice", "origem": "ticket_comprador", "autor": "comprador", "data": "2026-11-25", "texto": "Chegou certinho, só queria saber se vai ter sabor baunilha" },
+    { "id": "ticket-05", "produto_id": "kit-brisa", "origem": "ticket_comprador", "autor": "comprador", "data": "2026-11-23", "texto": "Qual a ordem certa de usar o shampoo e a máscara?" },
+    { "id": "ticket-06", "produto_id": "hidratante-orvalho", "origem": "ticket_comprador", "autor": "comprador", "data": "2026-11-20", "texto": "Posso usar junto com protetor solar?" }
+  ]
+}

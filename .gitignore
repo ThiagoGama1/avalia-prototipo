@@ -1,0 +1,9 @@
+# segredos
+.env
+.env.*
+*.key
+
+# build
+/bin/
+*.exe
+node_modules/
