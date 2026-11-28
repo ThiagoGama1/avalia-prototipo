@@ -13,9 +13,9 @@ export async function renderRelatorio(raiz, { painel }, params) {
         <h1>Relatório da IA · ${esc(rel.produto)}</h1>
         <p class="sutil">${esc(rel.marca)} · ${origem(rel)}</p>
       </div>
-      <a class="botao botao-secundario" href="${demo ? "#relatorio" : "#relatorio?demo=bloqueado"}">
+      ${produto.relatorio_demo ? `<a class="botao botao-secundario" href="${demo ? "#relatorio" : "#relatorio?demo=bloqueado"}">
         ${demo ? "Voltar ao relatório real" : "Simular citação inventada"}
-      </a>
+      </a>` : ""}
     </div>
     ${demo ? `<p class="aviso-demo">Demonstração: adicionamos à análise uma citação que não existe nos dados e rodamos a mesma verificação em Go.</p>` : ""}
     ${rel.status === "erro_ia" || !rel.analise ? erroIA(rel) : corpo(rel)}`;
@@ -28,10 +28,13 @@ function origem(rel) {
     return `${icone.ia} Gerado por <strong>${esc(rel.origem)}</strong> em ${esc(dataHora(rel.gerado_em))}`;
 }
 function erroIA(rel) {
-    return `<section class="card faixa faixa-bloqueado">
-    <h2>${icone.x} A IA não devolveu uma análise válida</h2>
-    <p>${esc(rel.erro ?? "erro desconhecido")}</p>
-    <p class="sutil">O pipeline registrou a falha e seguiu. Nada foi decidido automaticamente.</p>
+    return `<section class="faixa faixa-bloqueado" role="alert">
+    <div class="faixa-icone">${icone.x}</div>
+    <div>
+      <strong>A IA não devolveu uma análise válida.</strong>
+      <p>${esc(rel.erro ?? "erro desconhecido")}</p>
+      <p class="sutil">O pipeline registrou a falha e seguiu. Nada foi decidido automaticamente: rode o pipeline de novo ou analise os textos manualmente.</p>
+    </div>
   </section>`;
 }
 function corpo(rel) {
