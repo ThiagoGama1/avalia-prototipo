@@ -2,9 +2,9 @@
   "produto_id": "serum-aurora",
   "produto": "Sérum Facial Aurora",
   "marca": "Aurora Cosméticos",
-  "gerado_em": "2026-11-28T14:30:18-03:00",
-  "origem": "exemplo",
-  "exemplo": true,
+  "gerado_em": "2026-11-28T19:49:07-03:00",
+  "origem": "gemini-3.8-flash",
+  "exemplo": false,
   "demo": "citacao_inventada",
   "status": "bloqueado",
   "analise": {
@@ -13,14 +13,14 @@
       "marca_sem_suporte"
     ],
     "confianca": "alta",
-    "resumo": "Os pedidos do Sérum Aurora não estão sendo enviados ou rastreados, e a marca parou de responder creators e compradores. Os creators saíram porque a própria audiência passou a cobrar a entrega.",
+    "resumo": "Os creators deixaram de divulgar o produto devido a recorrentes atrasos e falta de rastreio nas entregas aos compradores, somados ao abandono de suporte e ausência de contato da marca.",
     "evidencias": [
       {
         "categoria": "problema_de_entrega",
-        "trecho_exato": "o pedido não chegou depois de 20 dias",
+        "trecho_exato": "três seguidoras me cobraram que o pedido não chegou depois de 20 dias",
         "id_origem": "saida-01",
         "verificacao": "conferido",
-        "inicio": 32,
+        "inicio": 0,
         "fim": 69
       },
       {
@@ -33,35 +33,11 @@
       },
       {
         "categoria": "problema_de_entrega",
-        "trecho_exato": "até agora não recebi código de rastreio",
+        "trecho_exato": "Comprei dia 2 e até agora não recebi código de rastreio",
         "id_origem": "ticket-01",
         "verificacao": "conferido",
-        "inicio": 16,
+        "inicio": 0,
         "fim": 55
-      },
-      {
-        "categoria": "problema_de_entrega",
-        "trecho_exato": "o pedido nunca saiu",
-        "id_origem": "ticket-02",
-        "verificacao": "conferido",
-        "inicio": 16,
-        "fim": 35
-      },
-      {
-        "categoria": "problema_de_entrega",
-        "trecho_exato": "a entrega está demorando demais",
-        "id_origem": "ticket-03",
-        "verificacao": "conferido",
-        "inicio": 21,
-        "fim": 52
-      },
-      {
-        "categoria": "problema_de_entrega",
-        "trecho_exato": "perguntando se era golpe",
-        "id_origem": "saida-03",
-        "verificacao": "conferido",
-        "inicio": 23,
-        "fim": 47
       },
       {
         "categoria": "marca_sem_suporte",
@@ -98,39 +74,39 @@
     "descartado": [
       {
         "categoria": "produto_ruim",
-        "motivo": "O único comentário sobre o produto em si é positivo; as reclamações são todas sobre entrega."
-      },
-      {
-        "categoria": "motivo_pessoal",
-        "motivo": "Só 1 das 4 respostas de saída é pessoal, o que não explica uma queda desse tamanho."
+        "motivo": "Não há reclamações da qualidade do sérum, tendo sido inclusive elogiado por comprador."
       },
       {
         "categoria": "comissao_baixa",
-        "motivo": "Nenhum texto menciona comissão, preço ou vendas baixas."
+        "motivo": "Nenhum relato menciona descontentamento com valores de comissão ou margem de vendas."
+      },
+      {
+        "categoria": "motivo_pessoal",
+        "motivo": "O relato de falta de tempo é isolado e insuficiente perante o volume de problemas logísticos e de suporte."
+      },
+      {
+        "categoria": "inconclusivo",
+        "motivo": "Os relatos trazem evidências claras, consistentes e convergentes sobre as causas do problema."
       }
     ],
     "acoes_sugeridas": [
       {
         "area": "Operações",
-        "acao": "Levantar os pedidos do Sérum Aurora sem código de rastreio desde o início do mês."
+        "acao": "Contatar os responsáveis pela marca para apurar a situação dos envios em atraso e o fornecimento de códigos de rastreio."
       },
       {
         "area": "Operações",
-        "acao": "Contatar os compradores com pedido em aberto e oferecer cancelamento ou prazo novo."
+        "acao": "Validar os canais de suporte da marca e restabelecer a comunicação com os creators na plataforma."
       },
       {
         "area": "Comercial",
-        "acao": "Acionar a Aurora Cosméticos pelo contato do contrato e validar o canal de suporte divulgado."
-      },
-      {
-        "area": "Comercial",
-        "acao": "Avisar os creators que ainda divulgam que o caso está em análise."
+        "acao": "Avaliar em reunião interna com o time comercial as medidas manuais cabíveis quanto à parceria com a Aurora Cosméticos."
       }
     ]
   },
   "citacoes": {
-    "total": 10,
-    "conferidas": 9
+    "total": 7,
+    "conferidas": 6
   },
   "textos": [
     {
