@@ -1,4 +1,4 @@
-module github.com/ThiagoGama1/projeto_youshop
+module github.com/ThiagoGama1/avalia-prototipo
 
 go 1.25.6
 

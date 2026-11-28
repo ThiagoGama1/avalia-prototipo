@@ -8,8 +8,8 @@ import (
 	"html"
 	"strings"
 
-	"github.com/ThiagoGama1/projeto_youshop/internal/dados"
-	"github.com/ThiagoGama1/projeto_youshop/internal/relatorio"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/dados"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/relatorio"
 )
 
 // Sistema é a instrução fixa enviada ao modelo.

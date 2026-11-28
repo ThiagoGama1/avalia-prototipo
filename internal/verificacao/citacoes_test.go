@@ -4,7 +4,7 @@ import (
 	"testing"
 	"unicode/utf16"
 
-	"github.com/ThiagoGama1/projeto_youshop/internal/relatorio"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/relatorio"
 )
 
 var textos = map[string]string{

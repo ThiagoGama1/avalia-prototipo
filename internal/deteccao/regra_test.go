@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ThiagoGama1/projeto_youshop/internal/dados"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/dados"
 )
 
 func prod(id, cat string, serie ...int) dados.Produto {

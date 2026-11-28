@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ThiagoGama1/projeto_youshop/internal/relatorio"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/relatorio"
 )
 
 // Interpretar converte o texto do modelo em Analise e valida o conteúdo.

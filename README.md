@@ -6,11 +6,11 @@ Quando uma marca começa a falhar (atrasa envio, não responde, vende produto ru
 Quem sabe o motivo é o creator, que recebe as reclamações nos próprios posts e para de divulgar.
 O AvalIA percebe essa parada fora do normal, pergunta ao creator o que aconteceu e usa IA para apontar a causa provável, com cada citação conferida pelo código. Quem decide o que fazer é uma pessoa de Operações.
 
-**Site:** https://thiagogama1.github.io/projeto_youshop/
-([creator](https://thiagogama1.github.io/projeto_youshop/#creator) ·
-[operações](https://thiagogama1.github.io/projeto_youshop/#operacoes) ·
-[relatório](https://thiagogama1.github.io/projeto_youshop/#relatorio) ·
-[relatório com citação inventada](https://thiagogama1.github.io/projeto_youshop/#relatorio?demo=bloqueado))
+**Site:** https://thiagogama1.github.io/avalia-prototipo/
+([creator](https://thiagogama1.github.io/avalia-prototipo/#creator) ·
+[operações](https://thiagogama1.github.io/avalia-prototipo/#operacoes) ·
+[relatório](https://thiagogama1.github.io/avalia-prototipo/#relatorio) ·
+[relatório com citação inventada](https://thiagogama1.github.io/avalia-prototipo/#relatorio?demo=bloqueado))
 
 > Todos os dados são simulados. Marcas, produtos e creators são fictícios.
 

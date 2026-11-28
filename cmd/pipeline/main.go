@@ -17,11 +17,11 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/ThiagoGama1/projeto_youshop/internal/dados"
-	"github.com/ThiagoGama1/projeto_youshop/internal/deteccao"
-	"github.com/ThiagoGama1/projeto_youshop/internal/ia"
-	"github.com/ThiagoGama1/projeto_youshop/internal/relatorio"
-	"github.com/ThiagoGama1/projeto_youshop/internal/verificacao"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/dados"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/deteccao"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/ia"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/relatorio"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/verificacao"
 )
 
 type indicadores struct {

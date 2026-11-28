@@ -7,7 +7,7 @@ import (
 	"unicode"
 	"unicode/utf16"
 
-	"github.com/ThiagoGama1/projeto_youshop/internal/relatorio"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/relatorio"
 )
 
 // aspas que o modelo às vezes coloca em volta do trecho. Removê-las não
