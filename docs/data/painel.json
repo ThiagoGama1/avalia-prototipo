@@ -1,0 +1,233 @@
+{
+  "gerado_em": "2026-11-28T14:30:18-03:00",
+  "data_referencia": "2026-11-27",
+  "semanas": [
+    "2026-10-19",
+    "2026-10-26",
+    "2026-11-02",
+    "2026-11-09",
+    "2026-11-16",
+    "2026-11-23"
+  ],
+  "parametros": {
+    "janela_semanas": 4,
+    "queda_minima": 0.3,
+    "fator_categoria": 3,
+    "reports_minimos": 3,
+    "dias_reports": 7
+  },
+  "produtos": [
+    {
+      "id": "serum-aurora",
+      "nome": "Sérum Facial Aurora",
+      "marca": "Aurora Cosméticos",
+      "categoria": "skincare",
+      "serie": [
+        41,
+        40,
+        42,
+        39,
+        31,
+        22
+      ],
+      "avaliacao": {
+        "produto_id": "serum-aurora",
+        "atual": 22,
+        "media_anterior": 38,
+        "variacao": -0.42105263157894735,
+        "variacao_categoria": -0.04053618765417492,
+        "tem_comparacao": true,
+        "reports_7d": 3,
+        "queda_anormal": true,
+        "reports_acima": true,
+        "alerta": true,
+        "motivo": "Creators ativos caíram 42% contra a média das 4 semanas anteriores. Outros produtos de skincare caíram 4%. 3 reports em 7 dias."
+      },
+      "indicadores": {
+        "creators_semana": 22,
+        "media_anterior": 38,
+        "saidas_semana": 9,
+        "respostas_saida": 4,
+        "reports_7d": 3,
+        "tickets_7d": 3
+      },
+      "relatorio": "relatorio-serum-aurora.json",
+      "relatorio_demo": "relatorio-serum-aurora-demo-bloqueado.json"
+    },
+    {
+      "id": "whey-vertice",
+      "nome": "Whey Vértice",
+      "marca": "Vértice Nutrição",
+      "categoria": "suplementos",
+      "serie": [
+        55,
+        57,
+        54,
+        56,
+        55,
+        53
+      ],
+      "avaliacao": {
+        "produto_id": "whey-vertice",
+        "atual": 53,
+        "media_anterior": 55.5,
+        "variacao": -0.04504504504504503,
+        "variacao_categoria": 0,
+        "tem_comparacao": false,
+        "reports_7d": 0,
+        "queda_anormal": false,
+        "reports_acima": false,
+        "alerta": false,
+        "motivo": "Creators ativos caíram 5% contra a média das 4 semanas anteriores. Sem outros produtos de suplementos para comparar. 0 reports em 7 dias."
+      },
+      "indicadores": {
+        "creators_semana": 53,
+        "media_anterior": 55.5,
+        "saidas_semana": 4,
+        "respostas_saida": 1,
+        "reports_7d": 0,
+        "tickets_7d": 1
+      }
+    },
+    {
+      "id": "kit-brisa",
+      "nome": "Kit Capilar Brisa",
+      "marca": "Brisa Hair",
+      "categoria": "cabelo",
+      "serie": [
+        28,
+        27,
+        29,
+        28,
+        27,
+        26
+      ],
+      "avaliacao": {
+        "produto_id": "kit-brisa",
+        "atual": 26,
+        "media_anterior": 27.75,
+        "variacao": -0.06306306306306309,
+        "variacao_categoria": 0,
+        "tem_comparacao": false,
+        "reports_7d": 0,
+        "queda_anormal": false,
+        "reports_acima": false,
+        "alerta": false,
+        "motivo": "Creators ativos caíram 6% contra a média das 4 semanas anteriores. Sem outros produtos de cabelo para comparar. 0 reports em 7 dias."
+      },
+      "indicadores": {
+        "creators_semana": 26,
+        "media_anterior": 27.75,
+        "saidas_semana": 2,
+        "respostas_saida": 0,
+        "reports_7d": 0,
+        "tickets_7d": 1
+      }
+    },
+    {
+      "id": "tonico-lumen",
+      "nome": "Tônico Facial Lúmen",
+      "marca": "Lúmen Dermo",
+      "categoria": "skincare",
+      "serie": [
+        33,
+        34,
+        35,
+        34,
+        33,
+        33
+      ],
+      "avaliacao": {
+        "produto_id": "tonico-lumen",
+        "atual": 33,
+        "media_anterior": 34,
+        "variacao": -0.02941176470588236,
+        "variacao_categoria": -0.17108314327852991,
+        "tem_comparacao": true,
+        "reports_7d": 0,
+        "queda_anormal": false,
+        "reports_acima": false,
+        "alerta": false,
+        "motivo": "Creators ativos caíram 3% contra a média das 4 semanas anteriores. Outros produtos de skincare caíram 17%. 0 reports em 7 dias."
+      },
+      "indicadores": {
+        "creators_semana": 33,
+        "media_anterior": 34,
+        "saidas_semana": 2,
+        "respostas_saida": 0,
+        "reports_7d": 0,
+        "tickets_7d": 0
+      }
+    },
+    {
+      "id": "hidratante-orvalho",
+      "nome": "Hidratante Orvalho",
+      "marca": "Orvalho Natural",
+      "categoria": "skincare",
+      "serie": [
+        48,
+        49,
+        47,
+        50,
+        48,
+        46
+      ],
+      "avaliacao": {
+        "produto_id": "hidratante-orvalho",
+        "atual": 46,
+        "media_anterior": 48.5,
+        "variacao": -0.05154639175257736,
+        "variacao_categoria": -0.16370493426296492,
+        "tem_comparacao": true,
+        "reports_7d": 0,
+        "queda_anormal": false,
+        "reports_acima": false,
+        "alerta": false,
+        "motivo": "Creators ativos caíram 5% contra a média das 4 semanas anteriores. Outros produtos de skincare caíram 16%. 0 reports em 7 dias."
+      },
+      "indicadores": {
+        "creators_semana": 46,
+        "media_anterior": 48.5,
+        "saidas_semana": 3,
+        "respostas_saida": 0,
+        "reports_7d": 0,
+        "tickets_7d": 0
+      }
+    },
+    {
+      "id": "protetor-mare",
+      "nome": "Protetor Solar Maré",
+      "marca": "Maré Skin",
+      "categoria": "skincare",
+      "serie": [
+        62,
+        61,
+        63,
+        62,
+        60,
+        59
+      ],
+      "avaliacao": {
+        "produto_id": "protetor-mare",
+        "atual": 59,
+        "media_anterior": 61.5,
+        "variacao": -0.04065040650406504,
+        "variacao_categoria": -0.16733692934580235,
+        "tem_comparacao": true,
+        "reports_7d": 0,
+        "queda_anormal": false,
+        "reports_acima": false,
+        "alerta": false,
+        "motivo": "Creators ativos caíram 4% contra a média das 4 semanas anteriores. Outros produtos de skincare caíram 17%. 0 reports em 7 dias."
+      },
+      "indicadores": {
+        "creators_semana": 59,
+        "media_anterior": 61.5,
+        "saidas_semana": 3,
+        "respostas_saida": 0,
+        "reports_7d": 0,
+        "tickets_7d": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "produto_id": "serum-aurora",
+  "produto": "Sérum Facial Aurora",
+  "marca": "Aurora Cosméticos",
+  "gerado_em": "2026-11-28T14:30:18-03:00",
+  "origem": "exemplo",
+  "exemplo": true,
+  "demo": "citacao_inventada",
+  "status": "bloqueado",
+  "analise": {
+    "causa_principal": [
+      "problema_de_entrega",
+      "marca_sem_suporte"
+    ],
+    "confianca": "alta",
+    "resumo": "Os pedidos do Sérum Aurora não estão sendo enviados ou rastreados, e a marca parou de responder creators e compradores. Os creators saíram porque a própria audiência passou a cobrar a entrega.",
+    "evidencias": [
+      {
+        "categoria": "problema_de_entrega",
+        "trecho_exato": "o pedido não chegou depois de 20 dias",
+        "id_origem": "saida-01",
+        "verificacao": "conferido",
+        "inicio": 32,
+        "fim": 69
+      },
+      {
+        "categoria": "problema_de_entrega",
+        "trecho_exato": "pedidos da minha audiência sem código de rastreio",
+        "id_origem": "report-02",
+        "verificacao": "conferido",
+        "inicio": 0,
+        "fim": 49
+      },
+      {
+        "categoria": "problema_de_entrega",
+        "trecho_exato": "até agora não recebi código de rastreio",
+        "id_origem": "ticket-01",
+        "verificacao": "conferido",
+        "inicio": 16,
+        "fim": 55
+      },
+      {
+        "categoria": "problema_de_entrega",
+        "trecho_exato": "o pedido nunca saiu",
+        "id_origem": "ticket-02",
+        "verificacao": "conferido",
+        "inicio": 16,
+        "fim": 35
+      },
+      {
+        "categoria": "problema_de_entrega",
+        "trecho_exato": "a entrega está demorando demais",
+        "id_origem": "ticket-03",
+        "verificacao": "conferido",
+        "inicio": 21,
+        "fim": 52
+      },
+      {
+        "categoria": "problema_de_entrega",
+        "trecho_exato": "perguntando se era golpe",
+        "id_origem": "saida-03",
+        "verificacao": "conferido",
+        "inicio": 23,
+        "fim": 47
+      },
+      {
+        "categoria": "marca_sem_suporte",
+        "trecho_exato": "mandei mensagem pra marca 4 vezes e ninguém respondeu",
+        "id_origem": "saida-02",
+        "verificacao": "conferido",
+        "inicio": 0,
+        "fim": 53
+      },
+      {
+        "categoria": "marca_sem_suporte",
+        "trecho_exato": "o número de suporte que eles passam é de outra pessoa",
+        "id_origem": "report-01",
+        "verificacao": "conferido",
+        "inicio": 0,
+        "fim": 53
+      },
+      {
+        "categoria": "marca_sem_suporte",
+        "trecho_exato": "a marca sumiu do grupo de creators",
+        "id_origem": "report-03",
+        "verificacao": "conferido",
+        "inicio": 0,
+        "fim": 34
+      },
+      {
+        "categoria": "produto_ruim",
+        "trecho_exato": "o sérum causou alergia em várias clientes",
+        "id_origem": "ticket-03",
+        "verificacao": "nao_encontrado",
+        "motivo_falha": "trecho não aparece no texto de ticket-03"
+      }
+    ],
+    "descartado": [
+      {
+        "categoria": "produto_ruim",
+        "motivo": "O único comentário sobre o produto em si é positivo; as reclamações são todas sobre entrega."
+      },
+      {
+        "categoria": "motivo_pessoal",
+        "motivo": "Só 1 das 4 respostas de saída é pessoal, o que não explica uma queda desse tamanho."
+      },
+      {
+        "categoria": "comissao_baixa",
+        "motivo": "Nenhum texto menciona comissão, preço ou vendas baixas."
+      }
+    ],
+    "acoes_sugeridas": [
+      {
+        "area": "Operações",
+        "acao": "Levantar os pedidos do Sérum Aurora sem código de rastreio desde o início do mês."
+      },
+      {
+        "area": "Operações",
+        "acao": "Contatar os compradores com pedido em aberto e oferecer cancelamento ou prazo novo."
+      },
+      {
+        "area": "Comercial",
+        "acao": "Acionar a Aurora Cosméticos pelo contato do contrato e validar o canal de suporte divulgado."
+      },
+      {
+        "area": "Comercial",
+        "acao": "Avisar os creators que ainda divulgam que o caso está em análise."
+      }
+    ]
+  },
+  "citacoes": {
+    "total": 10,
+    "conferidas": 9
+  },
+  "textos": [
+    {
+      "id": "saida-01",
+      "origem": "resposta_saida",
+      "autor": "cr-4f21",
+      "data": "2026-11-23",
+      "opcao": "compradores_reclamando",
+      "texto": "três seguidoras me cobraram que o pedido não chegou depois de 20 dias"
+    },
+    {
+      "id": "saida-02",
+      "origem": "resposta_saida",
+      "autor": "cr-9a07",
+      "data": "2026-11-24",
+      "opcao": "marca_sem_suporte",
+      "texto": "mandei mensagem pra marca 4 vezes e ninguém respondeu"
+    },
+    {
+      "id": "saida-03",
+      "origem": "resposta_saida",
+      "autor": "cr-c3e8",
+      "data": "2026-11-25",
+      "opcao": "compradores_reclamando",
+      "texto": "comentaram no meu post perguntando se era golpe"
+    },
+    {
+      "id": "saida-04",
+      "origem": "resposta_saida",
+      "autor": "cr-61bd",
+      "data": "2026-11-26",
+      "opcao": "motivo_pessoal",
+      "texto": "tô sem tempo esse mês"
+    },
+    {
+      "id": "report-01",
+      "origem": "report_marca",
+      "autor": "cr-2d90",
+      "data": "2026-11-21",
+      "texto": "o número de suporte que eles passam é de outra pessoa"
+    },
+    {
+      "id": "report-02",
+      "origem": "report_marca",
+      "autor": "cr-4f21",
+      "data": "2026-11-24",
+      "texto": "pedidos da minha audiência sem código de rastreio"
+    },
+    {
+      "id": "report-03",
+      "origem": "report_marca",
+      "autor": "cr-7b15",
+      "data": "2026-11-26",
+      "texto": "a marca sumiu do grupo de creators"
+    },
+    {
+      "id": "ticket-01",
+      "origem": "ticket_comprador",
+      "autor": "comprador",
+      "data": "2026-11-22",
+      "texto": "Comprei dia 2 e até agora não recebi código de rastreio"
+    },
+    {
+      "id": "ticket-02",
+      "origem": "ticket_comprador",
+      "autor": "comprador",
+      "data": "2026-11-25",
+      "texto": "Quero cancelar, o pedido nunca saiu"
+    },
+    {
+      "id": "ticket-03",
+      "origem": "ticket_comprador",
+      "autor": "comprador",
+      "data": "2026-11-26",
+      "texto": "O sérum é ótimo, mas a entrega está demorando demais"
+    }
+  ]
+}
