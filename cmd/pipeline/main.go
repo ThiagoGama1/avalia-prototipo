@@ -219,6 +219,7 @@ func analisar(ctx context.Context, m ia.Modelo, p dados.Produto, motivo string, 
 	rel.Citacoes = verificacao.Conferir(analise.Evidencias, porID)
 	rel.Status = verificacao.Status(rel.Citacoes)
 	rel.Analise = analise
+	rel.Origem = m.Nome() // lido de novo: a escolha automática do modelo acontece durante a chamada
 	return rel
 }
 
