@@ -95,9 +95,10 @@ O pipeline usa a API do Google Gemini. A chave gratuita sai em https://aistudio.
 
 ```bash
 export GEMINI_API_KEY="sua-chave"          # PowerShell: $env:GEMINI_API_KEY="sua-chave"
-export GEMINI_MODEL="gemini-flash-latest"  # opcional; este é o padrão
 go run ./cmd/pipeline
 ```
+
+O pipeline consulta a lista de modelos disponíveis para a chave e escolhe o Gemini Flash estável mais recente, porque os nomes mudam com frequência. Para ver a lista: `go run ./cmd/pipeline -listar-modelos`. Para fixar um modelo: `GEMINI_MODEL=nome-do-modelo`.
 
 Sem `GEMINI_API_KEY`, o pipeline avisa no log e usa a resposta de exemplo. O relatório registra a origem, e o site mostra a etiqueta "Resposta de exemplo" nesse caso, para ficar claro que não veio de uma chamada real. Para forçar o exemplo mesmo com chave: `go run ./cmd/pipeline -modelo exemplo`.
 

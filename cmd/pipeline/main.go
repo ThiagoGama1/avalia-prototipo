@@ -69,7 +69,13 @@ func main() {
 	saida := flag.String("saida", "docs/data", "pasta onde os JSON do site são gravados")
 	fixtures := flag.String("fixtures", "fixtures", "pasta com as respostas de exemplo")
 	escolha := flag.String("modelo", "auto", "auto | gemini | exemplo")
+	listar := flag.Bool("listar-modelos", false, "lista os modelos Gemini disponíveis para a chave e sai")
 	flag.Parse()
+
+	if *listar {
+		listarModelos()
+		return
+	}
 
 	base, err := dados.Carregar(*entrada)
 	if err != nil {
@@ -134,6 +140,26 @@ func main() {
 
 	gravar(filepath.Join(*saida, "painel.json"), p)
 	log.Printf("arquivos gravados em %s", *saida)
+}
+
+func listarModelos() {
+	chave := os.Getenv("GEMINI_API_KEY")
+	if chave == "" {
+		log.Fatal("defina GEMINI_API_KEY para listar os modelos")
+	}
+	ctx := context.Background()
+	g, err := ia.NovoGemini(ctx, chave, "")
+	if err != nil {
+		log.Fatal(err)
+	}
+	nomes, err := g.ListarModelos(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, n := range nomes {
+		fmt.Println(n)
+	}
+	log.Printf("escolha automática: %s", ia.EscolherFlash(nomes))
 }
 
 func escolherModelo(ctx context.Context, escolha, fixtures string) ia.Modelo {
