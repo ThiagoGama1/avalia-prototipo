@@ -72,7 +72,7 @@ O provedor fica atrás de uma interface (`ia.Modelo`), com duas implementações
 
 Se **qualquer** citação não for encontrada, o relatório inteiro fica `bloqueado` e o botão de abrir tratativa é desativado no site. Paráfrase, trecho sem acento, trecho real atribuído ao id errado e id inexistente são barrados. Os testes cobrem todos esses casos, incluindo uma citação inventada.
 
-A página `#relatorio?demo=bloqueado` mostra isso: o pipeline pega a mesma análise, acrescenta a citação inventada "o sérum causou alergia em várias clientes" atribuída a `ticket-03` e roda a mesma verificação. O resultado é 9 de 10 citações conferidas, com o relatório bloqueado.
+A página `#relatorio?demo=bloqueado` mostra isso: o pipeline pega a mesma análise, acrescenta a citação inventada "o sérum causou alergia em várias clientes" atribuída a `ticket-03` e roda a mesma verificação. No relatório publicado, gerado pelo gemini-3.8-flash, as 6 citações do modelo são conferidas. Com a citação inventada, o resultado cai para 6 de 7, e o relatório fica bloqueado.
 
 ## Como rodar
 
