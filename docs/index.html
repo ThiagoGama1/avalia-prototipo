@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AvalIA · entender por que creators param de divulgar</title>
+  <meta name="description" content="Protótipo com dados simulados: detecção estatística de creators parando de divulgar um produto, pergunta ao creator e relatório de IA com citações conferidas pelo código.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E2761'/%3E%3Ccircle cx='23' cy='10' r='4' fill='%23F96167'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <a class="marca" href="#creator" aria-label="AvalIA, início">
+        <span class="marca-icone" aria-hidden="true"></span>
+        <span class="marca-nome">Aval<span>IA</span></span>
+      </a>
+      <p class="marca-frase">entender por que creators param de divulgar</p>
+      <span class="etiqueta-prototipo">Protótipo com dados simulados</span>
+    </div>
+    <nav class="abas" aria-label="Telas">
+      <a href="#creator" data-tela="creator">Painel do creator</a>
+      <a href="#operacoes" data-tela="operacoes">Operações</a>
+      <a href="#relatorio" data-tela="relatorio">Relatório da IA</a>
+    </nav>
+  </header>
+
+  <main id="tela" class="conteudo" tabindex="-1" aria-live="polite"></main>
+
+  <div id="modal" class="modal" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
