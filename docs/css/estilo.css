@@ -157,7 +157,7 @@ svg { flex: none; }
 .indicador-valor small { font-size: 14px; font-weight: 500; color: var(--sutil); }
 .indicador-nota { font-size: 12px; color: var(--sutil); }
 
-.grade-ops { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+.grade-ops { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
 .legenda { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--sutil); }
 .legenda span { display: inline-flex; align-items: center; gap: 6px; }
 .legenda i { width: 16px; height: 0; border-top: 2.5px solid var(--c); border-radius: 2px; }
@@ -183,8 +183,8 @@ svg { flex: none; }
 
 .tabela-rolagem { overflow-x: auto; }
 .tabela { width: 100%; border-collapse: collapse; font-size: 13px; }
-.tabela th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--sutil); padding: 0 8px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
-.tabela td { padding: 9px 8px; border-bottom: 1px solid #F0F1F5; vertical-align: middle; }
+.tabela th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--sutil); padding: 0 6px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.tabela td { padding: 7px 6px; border-bottom: 1px solid #F0F1F5; vertical-align: middle; }
 .tabela tr:last-child td { border-bottom: 0; }
 .tabela .num { text-align: right; font-variant-numeric: tabular-nums; }
 .linha-alerta td { background: #FFF7F7; }
@@ -250,6 +250,9 @@ svg { flex: none; }
 .decisao-botoes { display: flex; gap: 8px; }
 .decisao-msg { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-start; background: var(--navy-50); color: var(--navy); border-radius: var(--raio-sm); padding: 10px 12px; font-size: 13px; }
 .decisao-msg svg { margin-top: 3px; }
+.decisao-nota { grid-column: 1 / -1; display: flex; gap: 7px; align-items: flex-start; font-size: 12.5px; color: var(--sutil); border-top: 1px solid #F0F1F5; padding-top: 10px; }
+.decisao-nota svg { width: 14px; height: 14px; margin-top: 2px; color: var(--coral-texto); }
+.decisao-nota strong { color: var(--coral-texto); }
 
 .coluna-fontes { position: sticky; top: 16px; }
 .grupo-fonte + .grupo-fonte { margin-top: 14px; }

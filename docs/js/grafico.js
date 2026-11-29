@@ -1,7 +1,8 @@
 // Gráfico de linhas em SVG desenhado à mão, com crosshair e tooltip.
 import { esc } from "./util.js";
 export function graficoLinhas(container, rotulosX, series) {
-    const L = 640, A = 236;
+    // largura do viewBox = largura real do container, para o texto não encolher junto com o SVG
+    const L = Math.max(360, Math.round(container.clientWidth || 640)), A = 236;
     const m = { topo: 16, dir: 132, base: 30, esq: 36 };
     const w = L - m.esq - m.dir, h = A - m.topo - m.base;
     const todos = series.flatMap((s) => s.valores);

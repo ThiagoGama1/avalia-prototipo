@@ -1,5 +1,5 @@
 import { graficoLinhas } from "../grafico.js";
-import { dataCurta, diaMes, esc, icone, pct } from "../util.js";
+import { dataCurta, diaMes, esc, icone, notaDa, pct, seloNota } from "../util.js";
 const NO_GRAFICO = ["serum-aurora", "whey-vertice", "kit-brisa"];
 const CORES = {
     "serum-aurora": { cor: "#F96167" },
@@ -33,7 +33,7 @@ export function renderOperacoes(raiz, { painel }) {
       </section>
       <section class="card">
         <div class="card-cabeca"><h2>Produtos monitorados</h2></div>
-        ${tabela(painel.produtos)}
+        ${tabela(painel)}
       </section>
     </div>`;
     const series = NO_GRAFICO.map((id) => {
@@ -71,10 +71,10 @@ function indicador(rotulo, valor, nota, destaque = false) {
     <span class="indicador-nota">${nota}</span>
   </div>`;
 }
-function tabela(produtos) {
-    const ordenados = [...produtos].sort((a, b) => Number(b.avaliacao.alerta) - Number(a.avaliacao.alerta) || a.avaliacao.variacao - b.avaliacao.variacao);
+function tabela(painel) {
+    const ordenados = [...painel.produtos].sort((a, b) => Number(b.avaliacao.alerta) - Number(a.avaliacao.alerta) || a.avaliacao.variacao - b.avaliacao.variacao);
     return `<div class="tabela-rolagem"><table class="tabela">
-    <thead><tr><th>Produto</th><th class="num">Creators</th><th class="num">Variação</th><th class="num">Categoria</th><th>Status</th></tr></thead>
+    <thead><tr><th>Produto</th><th class="num">Creators</th><th class="num">Variação</th><th class="num">Categoria</th><th>Status</th><th>Nota da marca</th></tr></thead>
     <tbody>${ordenados.map((p) => {
         const a = p.avaliacao;
         return `<tr class="${a.alerta ? "linha-alerta" : ""}">
@@ -83,6 +83,7 @@ function tabela(produtos) {
         <td class="num ${a.queda_anormal ? "texto-coral forte" : ""}">${pct(a.variacao)}</td>
         <td class="num sutil">${a.tem_comparacao ? pct(a.variacao_categoria) : "—"}</td>
         <td>${a.alerta ? `<span class="status status-alerta">${icone.alerta}Alerta</span>` : `<span class="status status-ok">Normal</span>`}</td>
+        <td>${seloNota(notaDa(painel, p.marca), "title")}</td>
       </tr>`;
     }).join("")}</tbody>
   </table></div>`;

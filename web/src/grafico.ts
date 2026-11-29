@@ -10,7 +10,8 @@ export interface Serie {
 }
 
 export function graficoLinhas(container: HTMLElement, rotulosX: string[], series: Serie[]): void {
-  const L = 640, A = 236;
+  // largura do viewBox = largura real do container, para o texto não encolher junto com o SVG
+  const L = Math.max(360, Math.round(container.clientWidth || 640)), A = 236;
   const m = { topo: 16, dir: 132, base: 30, esq: 36 };
   const w = L - m.esq - m.dir, h = A - m.topo - m.base;
 
