@@ -143,7 +143,8 @@ function abrirModal(marca: string, origem: HTMLElement): void {
       <h2 id="modal-titulo">Reportar ${esc(marca)}</h2>
       <p class="sutil">Conte o que aconteceu: falta de resposta, pedidos sem rastreio, informação falsa, qualquer coisa que você ou sua audiência perceberam.</p>
       <label for="report-texto" class="sr-only">O que aconteceu?</label>
-      <textarea id="report-texto" rows="4" placeholder="O que aconteceu?"></textarea>
+      <textarea id="report-texto" rows="4" placeholder="O que aconteceu?" aria-describedby="report-erro"></textarea>
+      <p class="campo-erro" id="report-erro" role="alert" hidden>Descreva o problema antes de enviar.</p>
       <p class="nota-privacidade">${icone.cadeado} Sua identidade não é compartilhada com a marca.</p>
       <div class="modal-botoes">
         <button class="botao botao-secundario" data-fechar>Cancelar</button>
@@ -163,7 +164,20 @@ function abrirModal(marca: string, origem: HTMLElement): void {
   const esc_ = (e: KeyboardEvent) => e.key === "Escape" && fechar();
   document.addEventListener("keydown", esc_);
   modal.querySelectorAll("[data-fechar]").forEach((el) => el.addEventListener("click", fechar));
+  const erro = modal.querySelector<HTMLElement>("#report-erro")!;
+  area.addEventListener("input", () => {
+    if (area.value.trim()) {
+      erro.hidden = true;
+      area.removeAttribute("aria-invalid");
+    }
+  });
   modal.querySelector("[data-enviar]")!.addEventListener("click", () => {
+    if (!area.value.trim()) {
+      erro.hidden = false;
+      area.setAttribute("aria-invalid", "true");
+      area.focus();
+      return;
+    }
     const caixa = modal.querySelector(".modal-caixa")!;
     caixa.innerHTML = `<div class="modal-ok">${icone.check}</div>
       <h2 id="modal-titulo">Report enviado</h2>
