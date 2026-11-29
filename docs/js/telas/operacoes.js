@@ -74,7 +74,7 @@ function indicador(rotulo, valor, nota, destaque = false) {
 function tabela(painel) {
     const ordenados = [...painel.produtos].sort((a, b) => Number(b.avaliacao.alerta) - Number(a.avaliacao.alerta) || a.avaliacao.variacao - b.avaliacao.variacao);
     return `<div class="tabela-rolagem"><table class="tabela">
-    <thead><tr><th>Produto</th><th class="num">Creators</th><th class="num">Variação</th><th class="num">Categoria</th><th>Status</th><th>Nota da marca</th></tr></thead>
+    <thead><tr><th>Produto</th><th class="num">Creators</th><th class="num">Variação</th><th class="num">Resto da categoria</th><th>Status</th><th>Nota da marca</th></tr></thead>
     <tbody>${ordenados.map((p) => {
         const a = p.avaliacao;
         return `<tr class="${a.alerta ? "linha-alerta" : ""}">
