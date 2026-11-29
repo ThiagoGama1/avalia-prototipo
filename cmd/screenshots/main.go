@@ -21,13 +21,15 @@ import (
 
 type tela struct {
 	arquivo, hash, pronto string
+	rolar                 string // seletor CSS: rola a página até ele antes do print (opcional)
 }
 
 var telas = []tela{
-	{"creator.png", "#creator", "creator"},
-	{"operacoes.png", "#operacoes", "operacoes"},
-	{"relatorio.png", "#relatorio", "relatorio"},
-	{"relatorio-bloqueado.png", "#relatorio?demo=bloqueado", "relatorio"},
+	{"creator.png", "#creator", "creator", ""},
+	{"creator-marcas.png", "#creator", "creator", "#marcas-divulgar"},
+	{"operacoes.png", "#operacoes", "operacoes", ""},
+	{"relatorio.png", "#relatorio", "relatorio", ""},
+	{"relatorio-bloqueado.png", "#relatorio?demo=bloqueado", "relatorio", ""},
 }
 
 func main() {
@@ -72,6 +74,17 @@ func main() {
 		)
 		if err == nil {
 			_, err = chromedp.Run(ctx, chromedp.Evaluate[bool](`document.fonts.ready.then(() => true)`, chromedp.EvalAwaitPromise))
+		}
+		if err == nil && t.rolar != "" {
+			// deixa o título da seção anterior à vista, para dar contexto
+			js := fmt.Sprintf(`(() => { const el = document.querySelector(%q); if (!el) return false;
+				const antes = el.previousElementSibling?.previousElementSibling ?? el;
+				window.scrollTo(0, antes.getBoundingClientRect().top + window.scrollY - 20); return true; })()`, t.rolar)
+			var achou bool
+			achou, err = chromedp.Run(ctx, chromedp.Evaluate[bool](js))
+			if err == nil && !achou {
+				err = fmt.Errorf("seletor %s não encontrado", t.rolar)
+			}
 		}
 		if err == nil {
 			err = chromedp.Do(ctx, chromedp.Sleep(300*time.Millisecond))
