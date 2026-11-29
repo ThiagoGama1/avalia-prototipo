@@ -19,6 +19,8 @@ O AvalIA percebe essa parada fora do normal, pergunta ao creator o que aconteceu
 | ![Painel do creator](screenshots/creator.png) | ![Operações](screenshots/operacoes.png) |
 | **Relatório da IA** | **Citação inventada sendo barrada** |
 | ![Relatório](screenshots/relatorio.png) | ![Relatório bloqueado](screenshots/relatorio-bloqueado.png) |
+| **Nota da marca em "Marcas para divulgar"** | |
+| ![Marcas para divulgar](screenshots/creator-marcas.png) | |
 
 ## Como funciona
 
@@ -74,16 +76,41 @@ Se **qualquer** citação não for encontrada, o relatório inteiro fica `bloque
 
 A página `#relatorio?demo=bloqueado` mostra isso: o pipeline pega a mesma análise, acrescenta a citação inventada "o sérum causou alergia em várias clientes" atribuída a `ticket-03` e roda a mesma verificação. No relatório publicado, gerado pelo gemini-3.8-flash, as 6 citações do modelo são conferidas. Com a citação inventada, o resultado cai para 6 de 7, e o relatório fica bloqueado.
 
+### O que o creator ganha: a nota de confiança da marca
+
+As respostas de saída e os reports, depois que Operações confirma o problema, viram uma nota da marca que todo creator vê antes de escolher o que divulgar. Isso dá ao creator um motivo para responder e fecha o ciclo.
+
+[`internal/nota`](internal/nota/nota.go) também é uma conta, sem IA. A regra aplica as condições nesta ordem:
+
+| Nota | Quando |
+|---|---|
+| **Poucos dados** | a marca tem menos de 5 creators ativos na semana (soma dos produtos dela) |
+| **Atenção** | pelo menos **3 creators diferentes** relataram problema nos últimos 30 dias **e** Operações confirmou o problema nos mesmos 30 dias |
+| **Boa** | todos os outros casos |
+
+Contam como relato os reports de marca e as respostas de saída, menos "motivo pessoal". Tickets de compradores não entram. Cada creator conta uma vez, mesmo que mande vários reports, então um report sozinho nunca muda a nota e ninguém derruba uma marca de propósito. Sem a confirmação de Operações (campo `confirmacoes` nos dados, com marca, data e causa), a nota não muda, por mais relatos que existam.
+
+A nota "Atenção" mostra a causa confirmada e quantos creators relataram, por exemplo: "Problema de entrega confirmado em 27/11. 5 creators relataram nos últimos 30 dias." Ela nunca mostra quem relatou. No cenário simulado, a Aurora Cosméticos fica em "Atenção", a Ipê Botânica (4 creators ativos) fica em "Poucos dados", e as demais marcas ficam em "Boa".
+
+Onde a nota aparece:
+- no painel do creator, como selo em cada produto (o motivo aparece ao passar o mouse) e na seção "Marcas para divulgar";
+- no relatório da IA, perto do botão de abrir tratativa;
+- em Operações, numa coluna da tabela de produtos.
+
 ## Como rodar
 
 Requisitos: Go 1.25+. Node só é necessário para recompilar o frontend, e o Chrome só para gerar os prints.
 
 ```bash
-# testes (regra de detecção, verificação das citações, validação da resposta)
+# testes (regra de detecção, nota da marca, verificação das citações, validação da resposta)
 go test ./...
 
 # pipeline: gera docs/data/painel.json e os relatórios
 go run ./cmd/pipeline
+
+# atualizar só o painel (detecção e notas) sem chamar a IA de novo,
+# reaproveitando os relatórios que já estão em docs/data
+go run ./cmd/pipeline -manter-relatorios
 
 # ver o site localmente em http://localhost:8080
 go run ./cmd/servir
@@ -121,7 +148,7 @@ O gráfico é SVG desenhado à mão, sem biblioteca.
 go run ./cmd/screenshots -escala 2   # 1280x800 de layout, PNG em 2560x1600
 ```
 
-O comando sobe o site, abre cada tela no Chrome headless (chromedp) e salva os PNG em `screenshots/`.
+O comando sobe o site, abre cada tela no Chrome headless (chromedp) e salva os PNG em `screenshots/`: `creator.png`, `creator-marcas.png`, `operacoes.png`, `relatorio.png` e `relatorio-bloqueado.png`.
 
 ## Estrutura
 
@@ -131,10 +158,11 @@ cmd/servir         servidor estático local
 cmd/screenshots    prints das telas com chromedp
 internal/dados     tipos e carregamento dos dados simulados
 internal/deteccao  regra estatística + testes
+internal/nota      nota de confiança da marca + testes
 internal/ia        prompt, interface do modelo (Gemini e exemplo), validação + testes
 internal/verificacao  conferência das citações + testes
 internal/relatorio formato da análise e do relatório
-dados/             dados simulados (6 produtos, 6 semanas, textos)
+dados/             dados simulados (8 produtos, 6 semanas, textos, confirmações de Operações)
 fixtures/          resposta de exemplo usada sem chave de API
 web/src/           frontend em TypeScript
 docs/              site publicado (HTML, CSS, JS compilado, JSON gerado)
