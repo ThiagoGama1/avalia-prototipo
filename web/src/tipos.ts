@@ -45,8 +45,22 @@ export interface Painel {
     fator_categoria: number;
     reports_minimos: number;
     dias_reports: number;
+    nota: { janela_dias: number; minimo_creators: number; minimo_relatores: number };
   };
   produtos: ProdutoPainel[];
+  marcas: NotaMarca[];
+}
+
+/** Nota de confiança da marca (internal/nota). Nunca traz quem relatou. */
+export interface NotaMarca {
+  marca: string;
+  nivel: "boa" | "atencao" | "poucos_dados";
+  rotulo: string;
+  motivo: string;
+  creators_ativos: number;
+  relatores: number;
+  causa?: string;
+  confirmado_em?: string;
 }
 
 export interface Evidencia {

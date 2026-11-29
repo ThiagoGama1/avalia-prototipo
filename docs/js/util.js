@@ -1,4 +1,3 @@
-// Utilidades de formatação e montagem de HTML.
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 /** Escapa texto para inserir com segurança em HTML. */
 export function esc(v) {
@@ -55,6 +54,19 @@ export async function carregarJSON(caminho) {
         throw new Error(`não foi possível carregar ${caminho} (${r.status})`);
     return (await r.json());
 }
+export const notaDa = (painel, marca) => painel.marcas?.find((n) => n.marca === marca);
+/**
+ * Selo discreto com a nota da marca. Com dica "css", o motivo aparece num
+ * balão ao passar o mouse ou focar; com "title", usa a dica nativa (para
+ * lugares com rolagem, onde o balão seria cortado).
+ */
+export function seloNota(n, dica = "css") {
+    if (!n)
+        return "";
+    const ic = n.nivel === "atencao" ? icone.alerta : n.nivel === "boa" ? icone.check : icone.traco;
+    const attr = dica === "css" ? `data-dica="${esc(n.motivo)}" tabindex="0"` : `title="${esc(n.motivo)}"`;
+    return `<span class="nota-marca nota-${n.nivel}" ${attr} aria-label="Nota da marca: ${esc(n.rotulo)}. ${esc(n.motivo)}">${ic}${esc(n.rotulo)}</span>`;
+}
 /** Ícones em SVG inline (traço único, herdam a cor do texto). */
 export const icone = {
     check: `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -64,5 +76,6 @@ export const icone = {
     cadeado: `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
     calc: `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="1.8" width="10" height="12.4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 5h5M5.5 8.2h1M7.6 8.2h1M9.7 8.2h.8M5.5 11h1M7.6 11h1M9.7 11h.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
     ia: `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8l1.5 4.2 4.3 1.5-4.3 1.5L8 13.2 6.5 9 2.2 7.5 6.5 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+    traco: `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 8h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
     seta: `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 };

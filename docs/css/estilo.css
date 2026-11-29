@@ -125,6 +125,22 @@ svg { flex: none; }
 .selo-conta svg { margin-top: 2px; color: var(--navy); }
 .selo-conta strong { color: var(--texto); }
 
+/* Nota de confiança da marca: selo discreto com balão explicando o motivo */
+.nota-marca {
+  position: relative; display: inline-flex; align-items: center; gap: 3px; vertical-align: 1px;
+  font-size: 11px; font-weight: 600; line-height: 1.5; border-radius: 999px; padding: 0 7px 0 5px; white-space: nowrap; cursor: help;
+}
+.nota-marca svg { width: 11px; height: 11px; }
+.nota-boa { background: var(--verde-50); color: var(--verde); }
+.nota-atencao { background: var(--coral-50); color: var(--coral-texto); }
+.nota-poucos_dados { background: #ECEEF3; color: var(--sutil); }
+.nota-marca:focus-visible { outline: 3px solid rgba(249, 97, 103, .45); outline-offset: 2px; }
+.nota-marca[data-dica]:hover::after, .nota-marca[data-dica]:focus::after {
+  content: attr(data-dica); position: absolute; z-index: 20; left: 0; bottom: calc(100% + 6px);
+  width: max-content; max-width: 240px; white-space: normal; font-size: 12px; font-weight: 500; line-height: 1.45;
+  background: var(--texto); color: #fff; border-radius: 8px; padding: 7px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+
 /* ---------- Operações ---------- */
 .alerta { border-left: 4px solid var(--coral); padding: 16px 20px; }
 .alerta-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
