@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-11-28T19:49:07-03:00",
+  "gerado_em": "2026-11-29T10:01:18-03:00",
   "data_referencia": "2026-11-27",
   "semanas": [
     "2026-10-19",
@@ -14,7 +14,12 @@
     "queda_minima": 0.3,
     "fator_categoria": 3,
     "reports_minimos": 3,
-    "dias_reports": 7
+    "dias_reports": 7,
+    "nota": {
+      "janela_dias": 30,
+      "minimo_creators": 5,
+      "minimo_relatores": 3
+    }
   },
   "produtos": [
     {
@@ -228,6 +233,136 @@
         "reports_7d": 0,
         "tickets_7d": 0
       }
+    },
+    {
+      "id": "batom-aurora",
+      "nome": "Batom Matte Aurora",
+      "marca": "Aurora Cosméticos",
+      "categoria": "maquiagem",
+      "serie": [
+        10,
+        9,
+        10,
+        9,
+        9,
+        8
+      ],
+      "avaliacao": {
+        "produto_id": "batom-aurora",
+        "atual": 8,
+        "media_anterior": 9.25,
+        "variacao": -0.1351351351351351,
+        "variacao_categoria": 0,
+        "tem_comparacao": false,
+        "reports_7d": 0,
+        "queda_anormal": false,
+        "reports_acima": false,
+        "alerta": false,
+        "motivo": "Creators ativos caíram 14% contra a média das 4 semanas anteriores. Sem outros produtos de maquiagem para comparar. 0 reports em 7 dias."
+      },
+      "indicadores": {
+        "creators_semana": 8,
+        "media_anterior": 9.25,
+        "saidas_semana": 1,
+        "respostas_saida": 0,
+        "reports_7d": 0,
+        "tickets_7d": 0
+      }
+    },
+    {
+      "id": "sabonete-ipe",
+      "nome": "Sabonete Artesanal Ipê",
+      "marca": "Ipê Botânica",
+      "categoria": "corpo",
+      "serie": [
+        3,
+        3,
+        4,
+        3,
+        4,
+        4
+      ],
+      "avaliacao": {
+        "produto_id": "sabonete-ipe",
+        "atual": 4,
+        "media_anterior": 3.5,
+        "variacao": 0.1428571428571428,
+        "variacao_categoria": 0,
+        "tem_comparacao": false,
+        "reports_7d": 0,
+        "queda_anormal": false,
+        "reports_acima": false,
+        "alerta": false,
+        "motivo": "Creators ativos subiram 14% contra a média das 4 semanas anteriores. Sem outros produtos de corpo para comparar. 0 reports em 7 dias."
+      },
+      "indicadores": {
+        "creators_semana": 4,
+        "media_anterior": 3.5,
+        "saidas_semana": 0,
+        "respostas_saida": 0,
+        "reports_7d": 0,
+        "tickets_7d": 0
+      }
+    }
+  ],
+  "marcas": [
+    {
+      "marca": "Aurora Cosméticos",
+      "nivel": "atencao",
+      "rotulo": "Atenção",
+      "motivo": "Problema de entrega confirmado em 27/11. 5 creators relataram nos últimos 30 dias.",
+      "creators_ativos": 30,
+      "relatores": 5,
+      "causa": "problema_de_entrega",
+      "confirmado_em": "2026-11-27"
+    },
+    {
+      "marca": "Vértice Nutrição",
+      "nivel": "boa",
+      "rotulo": "Boa",
+      "motivo": "Nenhum problema confirmado por Operações nos últimos 30 dias.",
+      "creators_ativos": 53,
+      "relatores": 0
+    },
+    {
+      "marca": "Brisa Hair",
+      "nivel": "boa",
+      "rotulo": "Boa",
+      "motivo": "Nenhum problema confirmado por Operações nos últimos 30 dias.",
+      "creators_ativos": 26,
+      "relatores": 0
+    },
+    {
+      "marca": "Lúmen Dermo",
+      "nivel": "boa",
+      "rotulo": "Boa",
+      "motivo": "Nenhum problema confirmado por Operações nos últimos 30 dias.",
+      "creators_ativos": 33,
+      "relatores": 0
+    },
+    {
+      "marca": "Orvalho Natural",
+      "nivel": "boa",
+      "rotulo": "Boa",
+      "motivo": "Nenhum problema confirmado por Operações nos últimos 30 dias.",
+      "creators_ativos": 46,
+      "relatores": 0
+    },
+    {
+      "marca": "Maré Skin",
+      "nivel": "boa",
+      "rotulo": "Boa",
+      "motivo": "Nenhum problema confirmado por Operações nos últimos 30 dias.",
+      "creators_ativos": 59,
+      "relatores": 0
+    },
+    {
+      "marca": "Ipê Botânica",
+      "nivel": "poucos_dados",
+      "rotulo": "Poucos dados",
+      "motivo": "Só 4 creators ativos divulgam esta marca. A nota aparece a partir de 5.",
+      "creators_ativos": 4,
+      "relatores": 0
     }
   ]
 }
