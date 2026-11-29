@@ -4,6 +4,7 @@
 //
 //	go run ./cmd/pipeline                 # usa Gemini se GEMINI_API_KEY existir
 //	go run ./cmd/pipeline -modelo exemplo # força a resposta de exemplo
+//	go run ./cmd/pipeline -manter-relatorios # reaproveita os relatórios já gerados
 package main
 
 import (
@@ -20,6 +21,7 @@ import (
 	"github.com/ThiagoGama1/avalia-prototipo/internal/dados"
 	"github.com/ThiagoGama1/avalia-prototipo/internal/deteccao"
 	"github.com/ThiagoGama1/avalia-prototipo/internal/ia"
+	"github.com/ThiagoGama1/avalia-prototipo/internal/nota"
 	"github.com/ThiagoGama1/avalia-prototipo/internal/relatorio"
 	"github.com/ThiagoGama1/avalia-prototipo/internal/verificacao"
 )
@@ -51,6 +53,11 @@ type parametros struct {
 	FatorCategoria float64 `json:"fator_categoria"`
 	ReportsMinimos int     `json:"reports_minimos"`
 	DiasReports    int     `json:"dias_reports"`
+	Nota           struct {
+		JanelaDias      int `json:"janela_dias"`
+		MinimoCreators  int `json:"minimo_creators"`
+		MinimoRelatores int `json:"minimo_relatores"`
+	} `json:"nota"`
 }
 
 type painel struct {
@@ -59,6 +66,7 @@ type painel struct {
 	Semanas        []string        `json:"semanas"`
 	Parametros     parametros      `json:"parametros"`
 	Produtos       []produtoPainel `json:"produtos"`
+	Marcas         []nota.Nota     `json:"marcas"`
 }
 
 func main() {
@@ -70,6 +78,7 @@ func main() {
 	fixtures := flag.String("fixtures", "fixtures", "pasta com as respostas de exemplo")
 	escolha := flag.String("modelo", "auto", "auto | gemini | exemplo")
 	listar := flag.Bool("listar-modelos", false, "lista os modelos Gemini disponíveis para a chave e sai")
+	manter := flag.Bool("manter-relatorios", false, "não chama a IA se o relatório do produto já existir na pasta de saída")
 	flag.Parse()
 
 	if *listar {
@@ -87,8 +96,12 @@ func main() {
 	// 1. Regra estatística, sem IA.
 	p := painel{
 		GeradoEm: agora, DataReferencia: base.DataReferencia, Semanas: base.Semanas,
-		Parametros: parametros{deteccao.JanelaSemanas, deteccao.QuedaMinima, deteccao.FatorCategoria, deteccao.ReportsMinimos, deteccao.DiasReports},
+		Parametros: parametros{JanelaSemanas: deteccao.JanelaSemanas, QuedaMinima: deteccao.QuedaMinima,
+			FatorCategoria: deteccao.FatorCategoria, ReportsMinimos: deteccao.ReportsMinimos, DiasReports: deteccao.DiasReports},
 	}
+	p.Parametros.Nota.JanelaDias = nota.JanelaDias
+	p.Parametros.Nota.MinimoCreators = nota.MinimoCreators
+	p.Parametros.Nota.MinimoRelatores = nota.MinimoRelatores
 	for _, prod := range base.Produtos {
 		textos := base.TextosDo(prod.ID)
 		reports := dados.ContarRecentes(textos, dados.OrigemReport, ref, deteccao.DiasReports)
@@ -112,26 +125,45 @@ func main() {
 		log.Printf("%-20s %-6s %s", prod.ID, estado, av.Motivo)
 	}
 
-	// 2. IA só para produtos com alerta.
+	// 2. Nota de confiança de cada marca, também sem IA.
+	p.Marcas = nota.CalcularTodas(base, ref)
+	for _, n := range p.Marcas {
+		log.Printf("nota %-20s %-12s %s", n.Marca, n.Rotulo, n.Motivo)
+	}
+
+	// 3. IA só para produtos com alerta.
 	ctx := context.Background()
-	modelo := escolherModelo(ctx, *escolha, *fixtures)
+	var modelo ia.Modelo
 	for i := range p.Produtos {
 		pp := &p.Produtos[i]
 		if !pp.Avaliacao.Alerta {
 			continue
 		}
 		prod := base.Produtos[i]
+		nomeRel := "relatorio-" + prod.ID + ".json"
+		nomeDemo := "relatorio-" + prod.ID + "-demo-bloqueado.json"
+		if *manter && existe(filepath.Join(*saida, nomeRel)) {
+			pp.Relatorio = nomeRel
+			if existe(filepath.Join(*saida, nomeDemo)) {
+				pp.Demo = nomeDemo
+			}
+			log.Printf("relatório %s mantido (-manter-relatorios), sem chamar a IA", prod.ID)
+			continue
+		}
+		if modelo == nil {
+			modelo = escolherModelo(ctx, *escolha, *fixtures)
+		}
 		rel := analisar(ctx, modelo, prod, pp.Avaliacao.Motivo, base.TextosDo(prod.ID), agora)
-		pp.Relatorio = "relatorio-" + prod.ID + ".json"
+		pp.Relatorio = nomeRel
 		gravar(filepath.Join(*saida, pp.Relatorio), rel)
 		log.Printf("relatório %s: status=%s, %d de %d citações conferidas (origem: %s)",
 			prod.ID, rel.Status, rel.Citacoes.Conferidas, rel.Citacoes.Total, rel.Origem)
 
-		// 3. Demonstração: a mesma análise com uma citação inventada,
+		// 4. Demonstração: a mesma análise com uma citação inventada,
 		// passando pela mesma verificação, para mostrar o bloqueio.
 		if rel.Analise != nil {
 			demo := demoCitacaoInventada(rel)
-			pp.Demo = "relatorio-" + prod.ID + "-demo-bloqueado.json"
+			pp.Demo = nomeDemo
 			gravar(filepath.Join(*saida, pp.Demo), demo)
 			log.Printf("demo %s: status=%s, %d de %d citações conferidas",
 				prod.ID, demo.Status, demo.Citacoes.Conferidas, demo.Citacoes.Total)
@@ -241,6 +273,11 @@ func demoCitacaoInventada(orig relatorio.Relatorio) relatorio.Relatorio {
 	demo.Status = verificacao.Status(demo.Citacoes)
 	demo.Demo = "citacao_inventada"
 	return demo
+}
+
+func existe(caminho string) bool {
+	_, err := os.Stat(caminho)
+	return err == nil
 }
 
 func gravar(caminho string, v any) {
