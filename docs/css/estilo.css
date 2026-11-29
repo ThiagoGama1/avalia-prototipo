@@ -305,6 +305,17 @@ textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px
 .produto-numeros dt { font-size: 11px; color: var(--sutil); }
 .produto-numeros dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .botao-report { margin-top: auto; align-self: flex-start; }
+.produto-marca { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.secao-cabeca { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+.secao-cabeca .secao { margin-top: 0; }
+.secao-cabeca p { display: flex; align-items: center; gap: 6px; }
+.produto-novo .produto-numeros { grid-template-columns: repeat(2, 1fr); }
+.produto-thumb[data-cat="maquiagem"] { background: #FBEAF0; }
+.produto-thumb[data-cat="corpo"] { background: #EAF3EE; }
+.nota-aviso { display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--coral-texto); background: var(--coral-50); border-radius: 8px; padding: 6px 8px; }
+.nota-aviso svg { width: 14px; height: 14px; margin-top: 1px; }
+.botao-divulgar { margin-top: auto; align-self: flex-start; padding: 7px 12px; font-size: 12.5px; }
+.botao-divulgar[disabled] { color: var(--verde); border-color: #C4E3D1; background: var(--verde-50); cursor: default; }
 
 /* ---------- Modal ---------- */
 .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; }
