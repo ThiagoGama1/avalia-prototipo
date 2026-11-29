@@ -1,4 +1,4 @@
-import { CATEGORIAS, CONFIANCA, OPCOES_SAIDA, ORIGENS, carregarJSON, categoria, dataCurta, dataHora, esc, icone, notaDa } from "../util.js";
+import { CATEGORIAS, CONFIANCA, OPCOES_SAIDA, ORIGENS, carregarJSON, categoria, dataCurta, dataHora, diaMes, esc, icone, notaDa } from "../util.js";
 export async function renderRelatorio(raiz, { painel }, params) {
     const produto = painel.produtos.find((p) => p.relatorio);
     if (!produto?.relatorio) {
@@ -7,6 +7,7 @@ export async function renderRelatorio(raiz, { painel }, params) {
     }
     const demo = params.get("demo") === "bloqueado" && !!produto.relatorio_demo;
     const rel = await carregarJSON(`data/${demo ? produto.relatorio_demo : produto.relatorio}`);
+    const nota = efeitoNota(painel, rel.marca);
     raiz.innerHTML = `
     <div class="titulo-tela">
       <div>
@@ -18,9 +19,9 @@ export async function renderRelatorio(raiz, { painel }, params) {
       </a>` : ""}
     </div>
     ${demo ? `<p class="aviso-demo">Demonstração: adicionamos à análise uma citação que não existe nos dados e rodamos a mesma verificação em Go.</p>` : ""}
-    ${rel.status === "erro_ia" || !rel.analise ? erroIA(rel) : corpo(rel, linhaNota(painel, rel.marca))}`;
+    ${rel.status === "erro_ia" || !rel.analise ? erroIA(rel) : corpo(rel, nota.linha)}`;
     if (rel.analise)
-        ligarInteracoes(raiz);
+        ligarInteracoes(raiz, nota.aposConfirmar);
 }
 function origem(rel) {
     if (rel.exemplo)
@@ -37,18 +38,34 @@ function erroIA(rel) {
     </div>
   </section>`;
 }
-/** Linha perto do botão de tratativa: o que a confirmação muda na nota da marca. */
-function linhaNota(painel, marca) {
+/**
+ * O que a confirmação faz com a nota da marca, de acordo com o estado atual:
+ * a linha perto do botão de tratativa e a mensagem depois do clique.
+ */
+function efeitoNota(painel, marca) {
     const n = notaDa(painel, marca);
     const prm = painel.parametros.nota;
     if (!n || !prm)
-        return "";
-    const texto = n.nivel === "poucos_dados"
-        ? `A ${esc(marca)} tem menos de ${prm.minimo_creators} creators ativos, então a nota continua em “Poucos dados”.`
-        : n.relatores >= prm.minimo_relatores
-            ? `Ao confirmar, a nota da ${esc(marca)} passa a <strong>“Atenção”</strong> para os creators, com a causa confirmada e quantos relataram (${n.relatores}). Nunca quem relatou.`
-            : `A nota da ${esc(marca)} só passa a “Atenção” com relatos de ${prm.minimo_relatores} ou mais creators diferentes. Hoje são ${n.relatores}.`;
-    return `<p class="decisao-nota">${icone.alerta}<span>${texto}</span></p>`;
+        return { linha: "", aposConfirmar: "" };
+    const m = esc(marca);
+    let linha, aposConfirmar;
+    if (n.nivel === "poucos_dados") {
+        linha = `A ${m} tem menos de ${prm.minimo_creators} creators ativos, então a nota continua em “Poucos dados”.`;
+        aposConfirmar = `A nota da ${m} continua em “Poucos dados”, porque a marca tem menos de ${prm.minimo_creators} creators ativos.`;
+    }
+    else if (n.nivel === "atencao" && n.confirmado_em) {
+        linha = `A nota da ${m} já está em <strong>“Atenção”</strong> para os creators desde a confirmação de ${diaMes(n.confirmado_em)} (${n.relatores} creators relataram, sem identificar quem). Confirmar de novo mantém a nota por mais ${prm.janela_dias} dias.`;
+        aposConfirmar = `A nota da ${m} continua em “Atenção” para os creators por mais ${prm.janela_dias} dias.`;
+    }
+    else if (n.relatores >= prm.minimo_relatores) {
+        linha = `Ao confirmar, a nota da ${m} passa a <strong>“Atenção”</strong> para os creators, com a causa confirmada e quantos relataram (${n.relatores}). Nunca quem relatou.`;
+        aposConfirmar = `A nota da ${m} passa a aparecer como “Atenção” para os creators.`;
+    }
+    else {
+        linha = `A nota da ${m} só passa a “Atenção” com relatos de ${prm.minimo_relatores} ou mais creators diferentes. Hoje são ${n.relatores}.`;
+        aposConfirmar = `A nota da ${m} continua “${esc(n.rotulo)}”: são ${n.relatores} creators relatando, e a nota só muda a partir de ${prm.minimo_relatores}.`;
+    }
+    return { linha: `<p class="decisao-nota">${icone.alerta}<span>${linha}</span></p>`, aposConfirmar };
 }
 function corpo(rel, notaLinha) {
     const a = rel.analise;
@@ -190,7 +207,7 @@ function destacar(t, evs) {
     }
     return html + esc(t.texto.slice(pos));
 }
-function ligarInteracoes(raiz) {
+function ligarInteracoes(raiz, aposConfirmar) {
     const marcar = (i, ligado) => {
         if (i == null)
             return;
@@ -212,7 +229,7 @@ function ligarInteracoes(raiz) {
     raiz.querySelectorAll("[data-decisao]").forEach((b) => b.addEventListener("click", () => {
         msg.hidden = false;
         msg.innerHTML = b.dataset.decisao === "tratativa"
-            ? `${icone.check}<span><strong>Tratativa aberta.</strong> A decisão foi sua: o AvalIA apenas reuniu os sinais. Comercial e Operações recebem o caso com as evidências, e a nota da marca passa a aparecer como “Atenção” para os creators.</span>`
+            ? `${icone.check}<span><strong>Tratativa aberta.</strong> A decisão foi sua: o AvalIA apenas reuniu os sinais. Comercial e Operações recebem o caso com as evidências. ${aposConfirmar}</span>`
             : `${icone.check}<span><strong>Marcado como falso alarme.</strong> A decisão foi sua. O alerta é arquivado e a regra continua monitorando o produto.</span>`;
     }));
 }
