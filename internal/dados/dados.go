@@ -39,12 +39,20 @@ type Texto struct {
 	Texto     string `json:"texto"`
 }
 
+// Confirmacao registra que Operações conferiu e confirmou um problema com a marca.
+type Confirmacao struct {
+	Marca string `json:"marca"`
+	Data  string `json:"data"`
+	Causa string `json:"causa"` // uma das categorias da lista fechada (ex.: problema_de_entrega)
+}
+
 // Base é o conteúdo completo do arquivo de dados simulados.
 type Base struct {
-	DataReferencia string    `json:"data_referencia"`
-	Semanas        []string  `json:"semanas"`
-	Produtos       []Produto `json:"produtos"`
-	Textos         []Texto   `json:"textos"`
+	DataReferencia string        `json:"data_referencia"`
+	Semanas        []string      `json:"semanas"`
+	Produtos       []Produto     `json:"produtos"`
+	Confirmacoes   []Confirmacao `json:"confirmacoes"`
+	Textos         []Texto       `json:"textos"`
 }
 
 // Carregar lê e valida o arquivo de dados.
@@ -63,6 +71,11 @@ func Carregar(caminho string) (*Base, error) {
 	for _, p := range b.Produtos {
 		if len(p.CreatorsAtivos) != len(b.Semanas) {
 			return nil, fmt.Errorf("produto %s tem %d semanas, esperado %d", p.ID, len(p.CreatorsAtivos), len(b.Semanas))
+		}
+	}
+	for _, c := range b.Confirmacoes {
+		if _, err := time.Parse(FormatoData, c.Data); err != nil {
+			return nil, fmt.Errorf("confirmação de %s com data inválida: %w", c.Marca, err)
 		}
 	}
 	return &b, nil

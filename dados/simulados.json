@@ -49,7 +49,26 @@
       "categoria": "skincare",
       "creators_ativos": [62, 61, 63, 62, 60, 59],
       "saidas_semana": 3
+    },
+    {
+      "id": "batom-aurora",
+      "nome": "Batom Matte Aurora",
+      "marca": "Aurora Cosméticos",
+      "categoria": "maquiagem",
+      "creators_ativos": [10, 9, 10, 9, 9, 8],
+      "saidas_semana": 1
+    },
+    {
+      "id": "sabonete-ipe",
+      "nome": "Sabonete Artesanal Ipê",
+      "marca": "Ipê Botânica",
+      "categoria": "corpo",
+      "creators_ativos": [3, 3, 4, 3, 4, 4],
+      "saidas_semana": 0
     }
+  ],
+  "confirmacoes": [
+    { "marca": "Aurora Cosméticos", "data": "2026-11-27", "causa": "problema_de_entrega" }
   ],
   "textos": [
     { "id": "saida-01", "produto_id": "serum-aurora", "origem": "resposta_saida", "autor": "cr-4f21", "data": "2026-11-23", "opcao": "compradores_reclamando", "texto": "três seguidoras me cobraram que o pedido não chegou depois de 20 dias" },
